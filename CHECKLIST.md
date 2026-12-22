@@ -5,8 +5,8 @@ Idea: the ONE store of shown texts on a machine: a text is one record with all i
 These are the open items for this repo.
 
 - [ ] Slice 1 (TA-1 kind, TA-2 store and read): the kind ShownText with its owned part ShownLanguage as a sheet on the object host; sheet written 22.12.2026. Open: run it on a host WITH owned parts (version named by C5; 0.2.0 and 0.3.0 have none, it comes later without a date; the sheet's `host` line is fixed when it is known): the same gate as the movie module, because ShownLanguage is an owned part.
-- [ ] Rule: `name` is UNIQUE across ShownText records, a second create with the same name is refused (the sheet has no predicate for it yet: card at fs-kernel-object-host); kit row on the real host.
-- [ ] Rule: within one ShownText at most ONE ShownLanguage per language, a second part with the same language is refused on update (card at the host, as above); kit row.
+- [ ] Before the first tag: `name` is UNIQUE across ShownText records, a second create with the same name is refused (NOT enforced today: the sheet has no predicate for it, it waits for the host predicate card at fs-kernel-object-host and for owned parts); kit row on the real host.
+- [ ] Before the first tag: within one ShownText at most ONE ShownLanguage per language, a second part with the same language is refused on update (NOT enforced today: waits for the host predicate card and for owned parts); kit row.
 - [ ] Slice 2: the merge of imported texts as rule objects (FirstSays: Checked, Same, Fresh, UpstreamOnly, UpstreamUnchanged, BothChanged), the stored conflict, the ONE command `translation.choose` (take = ours / theirs / written); needs natives, so the hybrid start of host 0.3.0. A `machine` provenance never outranks a person's or a package's text (merge rule).
 - [ ] When the multilingual basic type and TX-8 (language-map storage) land: the ShownLanguage parts collapse into one `Line` field; readers do not change.
 - [ ] "Outdated" is a read rule (a language whose `sourceRevision` differs from the digest of the source pattern); build it as a read, never stored twice.
