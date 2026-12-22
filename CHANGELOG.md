@@ -2,6 +2,14 @@
 
 Version = tag.
 
+## 0.1.0
+
+Working version, only lightly tested, may change.
+
+- Removed: the crate `fs-translation-module` (it only carried the sheet text by `include_str!`) and the committed `catalog/commands.json`: the module is a data package (module data mode), `commands.json` is generated at package time by `fs-blueprint` from `commands.toml`. The crate was never published; nothing depended on it.
+- Added: `metainfo.xml`, `catalog/settings.toml` (empty declaration) and the CI and release callers of a sheet module (kind module, no binary).
+- Written with AI help, Claude Sonnet 5.5.
+
 ## 0.0.1
 
 Working version, only lightly tested, may change.
