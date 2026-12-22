@@ -1,0 +1,48 @@
+# Source of the Translation module's catalog (`fs-blueprint commands`): the kind ShownText as DATA on the object layer. No natives in slice 1.
+# Cut: ideas/CUT-text-objects.md Addendum 1 (TA-1, TA-2). Joint row Advisor3 22.12.2026: ONE record per NAMED text with ALL its languages inside (section 3.1,
+# "variants live inside the object"), not one record per language. A text is a ShownText; each language it exists in is an owned part ShownLanguage.
+# INTERIM (until TX-8 and a multilingual basic type): the sheet basic types have no `Line`, so the pattern of each language is a plain multilineText of its OWN part;
+# the reader assembles the `Line` (Translated) from the parts at the edge. When the Line basic type lands the parts collapse into one field: no change for readers.
+# "OUTDATED" is a read rule (a language whose `sourceRevision` differs from the digest of the source pattern), never stored twice.
+# CARDS (rules the sheet cannot say yet, checklist): `name` is UNIQUE across ShownText records (a second create with the same name is refused); at most ONE
+# ShownLanguage per language within a ShownText (a second part with the same language is refused on update); `machine` provenance never outranks a person's or a package's text (slice 2, a merge rule).
+# NOT in this module: the merge, `translation.choose`, trust and guarded names, the formats (as2, xliff, po), the installer path (slice 2 and later, TA-3..TA-10).
+module = "translation"
+contract = "translation"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["translation"]
+commands = []
+host = ">= 0.3"
+requires = [{ "module" = "person", "required" = true, "at_least" = "0.7.0" }]
+
+[[kinds]]
+kind = "shown-texts"
+object = "ShownText"
+names = "name"
+label = "translation.shown-text"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+# delete of a text is the person's act and needs the revision the person saw (tighten-only)
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "translation.ask.delete" },
+]
+field = [
+  { name = "name", basic = "name", required = true, label = "translation.name" },
+  { name = "meaning", basic = "multilineText", label = "translation.meaning" },
+  { name = "languages", basic = "reference", target = "ShownLanguage", multiple = true, owned = true, label = "translation.languages" },
+]
+
+[[kinds]]
+kind = "shown-languages"
+object = "ShownLanguage"
+names = "language"
+label = "translation.language"
+sets = []
+# one language of ONE shown text; no write words of its own (written with its text by `update`). `pattern` is the MF2 pattern of this language.
+field = [
+  { name = "language", basic = "language", required = true, label = "translation.language.tag" },
+  { name = "pattern", basic = "multilineText", required = true, label = "translation.pattern" },
+  { name = "provenance", basic = "choice", choices = ["package", "person", "community", "machine"], required = true, label = "translation.provenance" },
+  { name = "sourceRevision", basic = "text", label = "translation.source-revision" },
+]

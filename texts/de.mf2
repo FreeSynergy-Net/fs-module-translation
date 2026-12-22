@@ -1,0 +1,11 @@
+# Woerter des Moduls translation (Unicode MessageFormat 2). Ein Eintrag je Label von catalog/commands.json. Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+translation.shown-text = Text
+translation.name = Name
+translation.meaning = Bedeutung
+translation.languages = Sprachen
+translation.language = Sprache
+translation.language.tag = Sprache
+translation.pattern = Text in dieser Sprache
+translation.provenance = Woher er kommt
+translation.source-revision = Aus dieser Fassung des Ausgangstexts gemacht
+translation.ask.delete = Diesen Text mit allen Sprachen loeschen? Er kommt in den Papierkorb und kann zurueckgeholt werden.

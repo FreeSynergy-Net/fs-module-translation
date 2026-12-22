@@ -1,0 +1,116 @@
+{
+  "commands": [],
+  "contract": "translation",
+  "contract_version": "0.1.0",
+  "form_source_level": 2,
+  "generated": "by `fs-blueprint commands` from commands.toml: do not edit",
+  "host": ">= 0.3",
+  "kinds": [
+    {
+      "extends": [],
+      "fields": [
+        {
+          "basic": "name",
+          "label": "translation.name",
+          "name": "name",
+          "required": true
+        },
+        {
+          "basic": "multilineText",
+          "label": "translation.meaning",
+          "name": "meaning"
+        },
+        {
+          "basic": "reference",
+          "label": "translation.languages",
+          "multiple": true,
+          "name": "languages",
+          "target": "ShownLanguage"
+        }
+      ],
+      "kind": "shown-texts",
+      "label": "translation.shown-text",
+      "names": "name",
+      "object": "ShownText",
+      "owned": [
+        "languages"
+      ],
+      "sets": [
+        {
+          "set": "records",
+          "version": 1
+        },
+        {
+          "set": "records.trash",
+          "version": 1
+        },
+        {
+          "set": "records.versions",
+          "version": 1
+        }
+      ],
+      "standard": "translation",
+      "words": [
+        {
+          "ask": "translation.ask.delete",
+          "expect": "required",
+          "human_only": true,
+          "word": "delete"
+        }
+      ]
+    },
+    {
+      "extends": [],
+      "fields": [
+        {
+          "basic": "language",
+          "label": "translation.language.tag",
+          "name": "language",
+          "required": true
+        },
+        {
+          "basic": "multilineText",
+          "label": "translation.pattern",
+          "name": "pattern",
+          "required": true
+        },
+        {
+          "basic": "choice",
+          "choices": [
+            "package",
+            "person",
+            "community",
+            "machine"
+          ],
+          "label": "translation.provenance",
+          "name": "provenance",
+          "required": true
+        },
+        {
+          "basic": "text",
+          "label": "translation.source-revision",
+          "name": "sourceRevision"
+        }
+      ],
+      "kind": "shown-languages",
+      "label": "translation.language",
+      "names": "language",
+      "object": "ShownLanguage",
+      "sets": [],
+      "standard": "translation"
+    }
+  ],
+  "module": "translation",
+  "provides": [
+    "translation"
+  ],
+  "requires": [
+    {
+      "at_least": "0.7.0",
+      "module": "person",
+      "required": true
+    }
+  ],
+  "scope": "own-contract",
+  "version": "0.0.1"
+}

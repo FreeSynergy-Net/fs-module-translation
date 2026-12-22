@@ -1,0 +1,11 @@
+# Words of the translation module (Unicode MessageFormat 2). One entry per label of catalog/commands.json. Source of truth; `fs-release pack-texts` packs it.
+translation.shown-text = Text
+translation.name = Name
+translation.meaning = Meaning
+translation.languages = Languages
+translation.language = Language
+translation.language.tag = Language
+translation.pattern = Text in this language
+translation.provenance = Where it came from
+translation.source-revision = Made from this version of the source text
+translation.ask.delete = Delete this text with all its languages? It goes to the trash and can be restored.
