@@ -7,8 +7,29 @@
   "host": ">= 0.3",
   "kinds": [
     {
-      "extends": [],
+      "extends": [
+        "Object"
+      ],
       "fields": [
+        {
+          "basic": "objectId",
+          "label": "object.id",
+          "name": "id",
+          "read_only": true,
+          "required": true
+        },
+        {
+          "basic": "dateTime",
+          "label": "object.published",
+          "name": "published",
+          "read_only": true
+        },
+        {
+          "basic": "dateTime",
+          "label": "object.updated",
+          "name": "updated",
+          "read_only": true
+        },
         {
           "basic": "name",
           "label": "translation.name",
