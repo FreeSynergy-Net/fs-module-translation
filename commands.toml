@@ -10,6 +10,7 @@
 module = "translation"
 contract = "translation"
 contract_version = "0.1.0"
+rights = "owner-only"
 scope = "own-contract"
 form_source_level = 2
 provides = ["translation"]
@@ -19,6 +20,7 @@ requires = [{ "module" = "person", "required" = true, "at_least" = "0.7.0" }]
 
 [[kinds]]
 kind = "shown-texts"
+sees = [{ "shipped" = true }]
 object = "ShownText"
 extends = ["Object"]
 names = "name"
@@ -36,6 +38,7 @@ field = [
 
 [[kinds]]
 kind = "shown-languages"
+sees = [{ "shipped" = true }]
 object = "ShownLanguage"
 names = "language"
 label = "translation.language"
