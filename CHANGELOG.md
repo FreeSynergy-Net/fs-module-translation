@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- Removed: the build file a data package does not use (`.cargo/config.toml`; the repo has no Cargo) (AI-assisted by Claude Sonnet 5.5).
+
 ## 0.1.0
 
 Working version, only lightly tested, may change.
